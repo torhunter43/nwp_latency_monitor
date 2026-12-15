@@ -3,7 +3,7 @@ name: Collect NWP Latency
 on:
   schedule:
     # Run hourly at :07 past the hour to avoid GitHub's :00 peak queue jitter
-    - cron: '7 * * * *'
+    - cron: '19,49 * * * *'
   workflow_dispatch:
     inputs:
       lookback_hours:
