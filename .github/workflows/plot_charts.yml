@@ -3,7 +3,7 @@ name: Plot NWP Latency Charts
 on:
   schedule:
     # Run once daily at 09:23 UTC to regenerate PNG charts without bloating git history
-    - cron: '23 9 * * *'
+    - cron: '27 9 * * *'
   workflow_dispatch:
 
 permissions:
