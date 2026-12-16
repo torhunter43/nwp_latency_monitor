@@ -1,6 +1,6 @@
 {
-  "last_checked_utc": "2026-12-16T06:00:27Z",
-  "total_records": 129,
+  "last_checked_utc": "2026-12-16T06:30:23Z",
+  "total_records": 130,
   "latest_by_model": {
     "ecmwf_aifs_det": {
       "latest_run_utc": "2026-12-16T00:00:00Z",
