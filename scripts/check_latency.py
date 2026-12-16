@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 from dataclasses import dataclass
 import datetime as dt
+from email.utils import parsedate_to_datetime
 import json
 import os
 from pathlib import Path
@@ -25,6 +26,10 @@ import xml.etree.ElementTree as ET
 S3_NS = {"s3": "http://s3.amazonaws.com/doc/2006-03-01/"}
 DWD_ROW_RE = re.compile(
     r'<a href="([^"]+)">[^<]+</a>\s+(\d{2}-[A-Za-z]{3}-\d{4}\s+\d{2}:\d{2}:\d{2})'
+)
+NOMADS_ROW_RE = re.compile(
+    r'<a href="([^"]+)">[^<]+</a>\s+(\d{2}-[A-Za-z]{3}-\d{4}\s+\d{2}:\d{2})',
+    re.IGNORECASE,
 )
 
 CSV_FIELDS = [
@@ -147,8 +152,8 @@ MODELS: tuple[ModelSpec, ...] = (
         model_type="Physics",
         mode="Deterministic",
         display_name="NOAA GFS (Det)",
-        upstream_kind="noaa_s3",
-        upstream_source="noaa-gfs-bdp-pds S3",
+        upstream_kind="noaa_nomads",
+        upstream_source="nomads.ncep.noaa.gov",
         upstream_subpath="gfs",
         openmeteo_domain="ncep_gfs025",
     ),
@@ -169,8 +174,8 @@ MODELS: tuple[ModelSpec, ...] = (
         model_type="AI",
         mode="Deterministic",
         display_name="NOAA AIGFS (AI Det)",
-        upstream_kind="noaa_s3",
-        upstream_source="noaa-nws-graphcastgfs-pds S3",
+        upstream_kind="noaa_nomads",
+        upstream_source="nomads.ncep.noaa.gov",
         upstream_subpath="aigfs",
         openmeteo_domain="ncep_aigfs025",
     ),
@@ -180,8 +185,8 @@ MODELS: tuple[ModelSpec, ...] = (
         model_type="AI",
         mode="Ensemble",
         display_name="NOAA AIGEFS (AI Ens)",
-        upstream_kind="noaa_s3",
-        upstream_source="noaa-nws-graphcastgfs-pds S3",
+        upstream_kind="noaa_nomads",
+        upstream_source="nomads.ncep.noaa.gov",
         upstream_subpath="aigefs",
         openmeteo_domain="ncep_aigefs025",
     ),
@@ -230,6 +235,36 @@ def http_get_bytes(url: str, timeout: int = 12) -> tuple[int, bytes]:
         raise RuntimeError(f"GET failed for {url}: {err}") from err
 
 
+def http_head_last_modified(url: str, timeout: int = 12) -> dt.datetime | None:
+    """Issue HTTP HEAD and parse Last-Modified header in UTC."""
+    req = urllib.request.Request(
+        url,
+        method="HEAD",
+        headers={"User-Agent": "nwp-latency-monitor/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            lm = resp.headers.get("Last-Modified")
+            return parsedate_to_datetime(lm).astimezone(dt.timezone.utc) if lm else None
+    except urllib.error.HTTPError as err:
+        if err.code in (403, 404):
+            return None
+        raise
+    except (urllib.error.URLError, ssl.SSLError, ConnectionResetError, TimeoutError):
+        if os.name == "nt":
+            proc = subprocess.run(
+                ["curl.exe", "-sSIL", "--max-time", str(timeout), url],
+                capture_output=True,
+                check=False,
+            )
+            if proc.returncode == 0:
+                for line in proc.stdout.decode("utf-8", errors="ignore").splitlines():
+                    if line.lower().startswith("last-modified:"):
+                        val = line.split(":", 1)[1].strip()
+                        return parsedate_to_datetime(val).astimezone(dt.timezone.utc)
+        return None
+
+
 def s3_list_timestamps(bucket_host: str, prefix: str) -> list[tuple[str, dt.datetime]]:
     url = f"https://{bucket_host}/?list-type=2&prefix={prefix}&max-keys=10"
     status, body = http_get_bytes(url)
@@ -259,6 +294,50 @@ def check_ecmwf_s3(spec: ModelSpec, init_dt: dt.datetime) -> dict[str, object] |
         return None
     f72_ts = max((ts for _, ts in f72_items), default=None)
     full_ts = max((ts for _, ts in full_items), default=None)
+    return {
+        "upstream_f072_utc": iso_utc(f72_ts) if f72_ts else "",
+        "upstream_f072_min": minutes_between(f72_ts, init_dt),
+        "upstream_full_horizon_hr": full_step if full_ts else "",
+        "upstream_full_utc": iso_utc(full_ts) if full_ts else "",
+        "upstream_full_min": minutes_between(full_ts, init_dt),
+    }
+
+
+def check_noaa_nomads(spec: ModelSpec, init_dt: dt.datetime) -> dict[str, object] | None:
+    ymd = init_dt.strftime("%Y%m%d")
+    cc = init_dt.strftime("%H")
+    full_step = 240
+
+    if spec.upstream_subpath == "gfs":
+        base = f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/gfs.{ymd}/{cc}/atmos"
+        f72_ts = http_head_last_modified(f"{base}/gfs.t{cc}z.pgrb2.0p25.f072")
+        full_ts = http_head_last_modified(f"{base}/gfs.t{cc}z.pgrb2.0p25.f{full_step:03d}")
+    elif spec.upstream_subpath in ("aigfs", "aigefs"):
+        if spec.upstream_subpath == "aigfs":
+            dir_url = f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigfs/prod/aigfs.{ymd}/{cc}/model/atmos/grib2/"
+            f72_name = f"aigfs.t{cc}z.pres.f072.grib2"
+            full_name = f"aigfs.t{cc}z.pres.f{full_step:03d}.grib2"
+        else:
+            dir_url = f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigefs/prod/aigefs.{ymd}/{cc}/mem000/model/atmos/grib2/"
+            f72_name = f"aigefs.t{cc}z.pres.f072.grib2"
+            full_name = f"aigefs.t{cc}z.pres.f{full_step:03d}.grib2"
+
+        status, body = http_get_bytes(dir_url)
+        if status != 200 or not body:
+            return None
+        html = body.decode("utf-8", errors="ignore")
+        timestamps: dict[str, dt.datetime] = {}
+        for href, stamp_str in NOMADS_ROW_RE.findall(html):
+            if href in (f72_name, full_name):
+                ts = dt.datetime.strptime(stamp_str, "%d-%b-%Y %H:%M").replace(tzinfo=dt.timezone.utc)
+                timestamps[href] = ts
+        f72_ts = timestamps.get(f72_name)
+        full_ts = timestamps.get(full_name)
+    else:
+        raise ValueError(f"Unsupported NOMADS subpath: {spec.upstream_subpath}")
+
+    if f72_ts is None and full_ts is None:
+        return None
     return {
         "upstream_f072_utc": iso_utc(f72_ts) if f72_ts else "",
         "upstream_f072_min": minutes_between(f72_ts, init_dt),
@@ -298,6 +377,50 @@ def check_noaa_s3(spec: ModelSpec, init_dt: dt.datetime) -> dict[str, object] | 
         return None
     f72_ts = max((ts for _, ts in f72_items), default=None)
     full_ts = max((ts for _, ts in full_items), default=None)
+    return {
+        "upstream_f072_utc": iso_utc(f72_ts) if f72_ts else "",
+        "upstream_f072_min": minutes_between(f72_ts, init_dt),
+        "upstream_full_horizon_hr": full_step if full_ts else "",
+        "upstream_full_utc": iso_utc(full_ts) if full_ts else "",
+        "upstream_full_min": minutes_between(full_ts, init_dt),
+    }
+
+
+def check_noaa_nomads(spec: ModelSpec, init_dt: dt.datetime) -> dict[str, object] | None:
+    ymd = init_dt.strftime("%Y%m%d")
+    cc = init_dt.strftime("%H")
+    full_step = 240
+
+    if spec.upstream_subpath == "gfs":
+        base = f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/gfs.{ymd}/{cc}/atmos"
+        f72_ts = http_head_last_modified(f"{base}/gfs.t{cc}z.pgrb2.0p25.f072")
+        full_ts = http_head_last_modified(f"{base}/gfs.t{cc}z.pgrb2.0p25.f{full_step:03d}")
+    elif spec.upstream_subpath in ("aigfs", "aigefs"):
+        if spec.upstream_subpath == "aigfs":
+            dir_url = f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigfs/prod/aigfs.{ymd}/{cc}/model/atmos/grib2/"
+            f72_name = f"aigfs.t{cc}z.pres.f072.grib2"
+            full_name = f"aigfs.t{cc}z.pres.f{full_step:03d}.grib2"
+        else:
+            dir_url = f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigefs/prod/aigefs.{ymd}/{cc}/mem000/model/atmos/grib2/"
+            f72_name = f"aigefs.t{cc}z.pres.f072.grib2"
+            full_name = f"aigefs.t{cc}z.pres.f{full_step:03d}.grib2"
+
+        status, body = http_get_bytes(dir_url)
+        if status != 200 or not body:
+            return None
+        html = body.decode("utf-8", errors="ignore")
+        timestamps: dict[str, dt.datetime] = {}
+        for href, stamp_str in NOMADS_ROW_RE.findall(html):
+            if href in (f72_name, full_name):
+                ts = dt.datetime.strptime(stamp_str, "%d-%b-%Y %H:%M").replace(tzinfo=dt.timezone.utc)
+                timestamps[href] = ts
+        f72_ts = timestamps.get(f72_name)
+        full_ts = timestamps.get(full_name)
+    else:
+        raise ValueError(f"Unsupported NOMADS subpath: {spec.upstream_subpath}")
+
+    if f72_ts is None and full_ts is None:
+        return None
     return {
         "upstream_f072_utc": iso_utc(f72_ts) if f72_ts else "",
         "upstream_f072_min": minutes_between(f72_ts, init_dt),
@@ -383,6 +506,8 @@ def probe_one_upstream(spec: ModelSpec, init_dt: dt.datetime) -> tuple[str, dt.d
             res = check_ecmwf_s3(spec, init_dt)
         elif spec.upstream_kind == "noaa_s3":
             res = check_noaa_s3(spec, init_dt)
+        elif spec.upstream_kind == "noaa_nomads":
+            res = check_noaa_nomads(spec, init_dt)
         elif spec.upstream_kind == "dwd_http":
             res = check_dwd_http(spec, init_dt)
         else:

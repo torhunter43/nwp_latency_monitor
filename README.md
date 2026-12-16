@@ -11,7 +11,7 @@ Instead of downloading gigabytes of GRIB2 weather grids, this monitor inspects l
 ```mermaid
 flowchart LR
     subgraph Sources["1. Data Sources (Metadata Only)"]
-        UP["Upstream Open Data (ECMWF S3, DWD v1/m, NOAA S3)"]
+        UP["Upstream Primary (NOAA NOMADS + GEFS S3, DWD v1/m, ECMWF S3)"]
         OM["Open-Meteo API (static/meta.json)"]
     end
 
@@ -66,9 +66,6 @@ flowchart LR
    - `latency_comparison.png` computes the **cumulative Median** across all logged cycles since day one.
    - `latency_trend.png` displays a **rolling 30-day window** so lines remain readable over time.
 
-5. **Why `NOAA AIGFS` Can Show Negative Open-Meteo Overhead:**
-   - On `noaa-nws-graphcastgfs-pds` (AWS S3), `AIGFS` files are often synced later (`~7.5–8.5h` after init), whereas Open-Meteo ingests directly from NOAA NOMADS (`~4.3h`), resulting in a negative `openmeteo_overhead_min` (`Open-Meteo` ready before AWS S3).
-
 ---
 
 ## Data Files & Column Dictionary
@@ -99,7 +96,30 @@ flowchart LR
 | :--- | :--- | :--- | :--- | :--- |
 | **ECMWF** | `ecmwf_ifs_det`, `ecmwf_ifs_ens` | `ecmwf_aifs_det`, `ecmwf_aifs_ens` | `ecmwf-forecasts` AWS S3 (`eu-central-1`) | `ecmwf_ifs025`, `ecmwf_ifs025_ensemble`, `ecmwf_aifs025_single`, `ecmwf_aifs025_ensemble` |
 | **DWD ICON** | `dwd_icon_det`, `dwd_icon_ens` | `dwd_aicon_det` *(AI Ens not yet published by DWD)* | `opendata.dwd.de` (`/weather/nwp/v1/m/`) | `dwd_icon`, `dwd_icon_eps`, `dwd_aicon_global_native` |
-| **NOAA GFS** | `noaa_gfs_det`, `noaa_gefs_ens` | `noaa_aigfs_det`, `noaa_aigefs_ens` | NOAA AWS Open Data (`noaa-gfs-bdp-pds`, `noaa-gefs-pds`, `noaa-nws-graphcastgfs-pds`) | `ncep_gfs025`, `ncep_gefs025`, `ncep_aigfs025`, `ncep_aigefs025` |
+| **NOAA GFS** | `noaa_gfs_det`, `noaa_gefs_ens` | `noaa_aigfs_det`, `noaa_aigefs_ens` | NOAA NOMADS (`GFS`, `AIGFS`, `AIGEFS`) + `noaa-gefs-pds` S3 (`GEFS`) | `ncep_gfs025`, `ncep_gefs025`, `ncep_aigfs025`, `ncep_aigefs025` |
+
+---
+
+## Exact Data Sources & Endpoints (Where Values Are Pulled From)
+
+All timestamps are collected via **metadata-only HTTP/S3 queries** (zero bulk GRIB2 downloads):
+
+1. **ECMWF Upstream (`ecmwf-forecasts` AWS S3 Open Data Mirror, `eu-central-1`):**
+   - Endpoint: `https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=...`
+   - Reads the S3 `<LastModified>` timestamp on `+72h` and full-horizon (`+144h` for `06z/18z`; `+240h` for `00z/12z`) files across `ifs/0p25/oper`, `ifs/0p25/enfo`, `aifs-single/0p25/oper`, and `aifs-ens/0p25/enfo`. *(Used as ECMWF's official Open Data distribution because `data.ecmwf.int` frequently times out automated checks.)*
+2. **DWD ICON & AICON Upstream (`opendata.dwd.de`):**
+   - Endpoints under `https://opendata.dwd.de/weather/nwp/v1/m/`:
+     - `icon/p/TOT_PREC/r/{run}/s/` (Deterministic ICON)
+     - `icon-eps/p/TOT_PREC/r/{run}/e/01/s/` (Ensemble ICON-EPS, member `01`)
+     - `aicon/p/TOT_PREC/r/{run}/s/` (Deterministic AI AICON)
+   - Reads the UTC file timestamps of `PT072H00M.grib2` and the final step (`>= 120h`) directly from the DWD directory index.
+3. **NOAA GFS, AIGFS & AIGEFS Primary Server (`nomads.ncep.noaa.gov`) + GEFS (`noaa-gefs-pds` S3):**
+   - **GFS:** `HTTP HEAD` `Last-Modified` on `https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/gfs.{YYYYMMDD}/{CC}/atmos/gfs.t{CC}z.pgrb2.0p25.f{072,240}`
+   - **AIGFS / AIGEFS:** Directory index timestamps on `https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigfs/prod/...` and `.../aigefs/prod/.../mem000/model/atmos/grib2/` at `f072` and `f240` *(eliminates AWS S3 sync lag)*.
+   - **GEFS:** `https://noaa-gefs-pds.s3.amazonaws.com` (`gefs.{YYYYMMDD}/{CC}/atmos/pgrb2sp25/geavg.t{CC}z.pgrb2s.0p25.f{072,240}`) *(used because NOMADS returns `403 Forbidden` on automated GEFS requests)*.
+4. **Open-Meteo API (`static/meta.json`):**
+   - Endpoint: `https://api.open-meteo.com/data/{domain}/static/meta.json`
+   - Reads `last_run_initialisation_time` and `last_run_availability_time` (Unix seconds) for each model domain (`ecmwf_ifs025`, `ecmwf_ifs025_ensemble`, `ecmwf_aifs025_single`, `ecmwf_aifs025_ensemble`, `dwd_icon`, `dwd_icon_eps`, `dwd_aicon_global_native`, `ncep_gfs025`, `ncep_gefs025`, `ncep_aigfs025`, `ncep_aigefs025`).
 
 ---
 
