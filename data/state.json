@@ -1,5 +1,5 @@
 {
-  "last_checked_utc": "2026-12-20T16:00:28Z",
+  "last_checked_utc": "2026-12-20T16:12:29Z",
   "total_records": 245,
   "latest_by_model": {
     "ecmwf_aifs_det": {
@@ -34,7 +34,7 @@
     },
     "noaa_aigfs_det": {
       "latest_run_utc": "2026-12-20T12:00:00Z",
-      "upstream_full_min": "",
+      "upstream_full_min": "241.0",
       "openmeteo_api_min": "",
       "openmeteo_overhead_min": ""
     },
