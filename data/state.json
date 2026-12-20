@@ -1,6 +1,6 @@
 {
-  "last_checked_utc": "2026-12-20T03:30:23Z",
-  "total_records": 220,
+  "last_checked_utc": "2026-12-20T04:00:27Z",
+  "total_records": 223,
   "latest_by_model": {
     "ecmwf_aifs_det": {
       "latest_run_utc": "2026-12-19T18:00:00Z",
@@ -27,16 +27,16 @@
       "openmeteo_overhead_min": "101.53"
     },
     "noaa_aigefs_ens": {
-      "latest_run_utc": "2026-12-19T18:00:00Z",
-      "upstream_full_min": "255.0",
+      "latest_run_utc": "2026-12-20T00:00:00Z",
+      "upstream_full_min": "",
       "openmeteo_api_min": "",
       "openmeteo_overhead_min": ""
     },
     "noaa_aigfs_det": {
-      "latest_run_utc": "2026-12-19T18:00:00Z",
-      "upstream_full_min": "240.0",
-      "openmeteo_api_min": "254.37",
-      "openmeteo_overhead_min": "14.37"
+      "latest_run_utc": "2026-12-20T00:00:00Z",
+      "upstream_full_min": "",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "noaa_gefs_ens": {
       "latest_run_utc": "2026-12-19T18:00:00Z",
@@ -45,16 +45,16 @@
       "openmeteo_overhead_min": "16.26"
     },
     "noaa_gfs_det": {
-      "latest_run_utc": "2026-12-19T18:00:00Z",
-      "upstream_full_min": "275.8",
-      "openmeteo_api_min": "332.35",
-      "openmeteo_overhead_min": "56.55"
+      "latest_run_utc": "2026-12-20T00:00:00Z",
+      "upstream_full_min": "",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "dwd_aicon_det": {
       "latest_run_utc": "2026-12-20T00:00:00Z",
       "upstream_full_min": "189.17",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "212.27",
+      "openmeteo_overhead_min": "23.1"
     },
     "dwd_icon_det": {
       "latest_run_utc": "2026-12-20T00:00:00Z",
@@ -65,8 +65,8 @@
     "dwd_icon_ens": {
       "latest_run_utc": "2026-12-20T00:00:00Z",
       "upstream_full_min": "201.15",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "233.93",
+      "openmeteo_overhead_min": "32.78"
     }
   }
 }
