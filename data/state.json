@@ -1,24 +1,24 @@
 {
-  "last_checked_utc": "2026-12-20T23:40:27Z",
-  "total_records": 258,
+  "last_checked_utc": "2026-12-21T00:00:30Z",
+  "total_records": 260,
   "latest_by_model": {
     "ecmwf_aifs_det": {
       "latest_run_utc": "2026-12-20T18:00:00Z",
       "upstream_full_min": "326.12",
+      "openmeteo_api_min": "339.98",
+      "openmeteo_overhead_min": "13.86"
+    },
+    "ecmwf_aifs_ens": {
+      "latest_run_utc": "2026-12-20T18:00:00Z",
+      "upstream_full_min": "353.53",
       "openmeteo_api_min": "",
       "openmeteo_overhead_min": ""
     },
-    "ecmwf_aifs_ens": {
-      "latest_run_utc": "2026-12-20T12:00:00Z",
-      "upstream_full_min": "357.77",
-      "openmeteo_api_min": "490.72",
-      "openmeteo_overhead_min": "132.95"
-    },
     "ecmwf_ifs_det": {
-      "latest_run_utc": "2026-12-20T12:00:00Z",
-      "upstream_full_min": "454.42",
-      "openmeteo_api_min": "487.77",
-      "openmeteo_overhead_min": "33.35"
+      "latest_run_utc": "2026-12-20T18:00:00Z",
+      "upstream_full_min": "356.85",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "ecmwf_ifs_ens": {
       "latest_run_utc": "2026-12-20T12:00:00Z",
@@ -41,14 +41,14 @@
     "noaa_gefs_ens": {
       "latest_run_utc": "2026-12-20T18:00:00Z",
       "upstream_full_min": "334.5",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "350.92",
+      "openmeteo_overhead_min": "16.42"
     },
     "noaa_gfs_det": {
       "latest_run_utc": "2026-12-20T18:00:00Z",
       "upstream_full_min": "275.87",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "354.48",
+      "openmeteo_overhead_min": "78.61"
     },
     "dwd_aicon_det": {
       "latest_run_utc": "2026-12-20T18:00:00Z",
@@ -59,8 +59,8 @@
     "dwd_icon_det": {
       "latest_run_utc": "2026-12-20T18:00:00Z",
       "upstream_full_min": "190.63",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "293.93",
+      "openmeteo_overhead_min": "103.3"
     },
     "dwd_icon_ens": {
       "latest_run_utc": "2026-12-20T18:00:00Z",
