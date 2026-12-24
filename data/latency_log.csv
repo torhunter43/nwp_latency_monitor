@@ -405,4 +405,4 @@ noaa_gefs_ens,NOAA GFS,Physics,Ensemble,NOAA GEFS (Ens),2026-12-24T00:00:00Z,noa
 noaa_gfs_det,NOAA GFS,Physics,Deterministic,NOAA GFS (Det),2026-12-24T00:00:00Z,nomads.ncep.noaa.gov,2026-12-24T03:51:59Z,231.98,240,2026-12-24T04:36:09Z,276.15,ncep_gfs025,2026-12-24T05:55:01Z,355.02,78.87,2026-12-24T04:00:27Z,2026-12-24T07:00:28Z
 dwd_aicon_det,DWD ICON,AI,Deterministic,DWD AICON (AI Det),2026-12-24T06:00:00Z,opendata.dwd.de,2026-12-24T08:50:42Z,170.7,120,2026-12-24T08:50:49Z,170.82,dwd_aicon_global_native,,,,2026-12-24T08:57:44Z,2026-12-24T08:57:44Z
 dwd_icon_det,DWD ICON,Physics,Deterministic,DWD ICON (Det),2026-12-24T06:00:00Z,opendata.dwd.de,,,,,,dwd_icon,,,,2026-12-24T08:57:44Z,2026-12-24T08:57:44Z
-dwd_icon_ens,DWD ICON,Physics,Ensemble,DWD ICON-EPS (Ens),2026-12-24T06:00:00Z,opendata.dwd.de,,,,,,dwd_icon_eps,,,,2026-12-24T08:57:44Z,2026-12-24T08:57:44Z
+dwd_icon_ens,DWD ICON,Physics,Ensemble,DWD ICON-EPS (Ens),2026-12-24T06:00:00Z,opendata.dwd.de,2026-12-24T09:00:36Z,180.6,,,,dwd_icon_eps,,,,2026-12-24T08:57:44Z,2026-12-24T09:00:46Z
