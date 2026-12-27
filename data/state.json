@@ -1,6 +1,6 @@
 {
-  "last_checked_utc": "2026-12-27T03:30:24Z",
-  "total_records": 528,
+  "last_checked_utc": "2026-12-27T04:00:33Z",
+  "total_records": 531,
   "latest_by_model": {
     "ecmwf_aifs_det": {
       "latest_run_utc": "2026-12-26T18:00:00Z",
@@ -27,16 +27,16 @@
       "openmeteo_overhead_min": "106.0"
     },
     "noaa_aigefs_ens": {
-      "latest_run_utc": "2026-12-26T18:00:00Z",
-      "upstream_full_min": "255.0",
+      "latest_run_utc": "2026-12-27T00:00:00Z",
+      "upstream_full_min": "",
       "openmeteo_api_min": "",
       "openmeteo_overhead_min": ""
     },
     "noaa_aigfs_det": {
-      "latest_run_utc": "2026-12-26T18:00:00Z",
-      "upstream_full_min": "240.0",
-      "openmeteo_api_min": "253.82",
-      "openmeteo_overhead_min": "13.82"
+      "latest_run_utc": "2026-12-27T00:00:00Z",
+      "upstream_full_min": "239.0",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "noaa_gefs_ens": {
       "latest_run_utc": "2026-12-26T18:00:00Z",
@@ -45,16 +45,16 @@
       "openmeteo_overhead_min": "13.35"
     },
     "noaa_gfs_det": {
-      "latest_run_utc": "2026-12-26T18:00:00Z",
-      "upstream_full_min": "273.72",
-      "openmeteo_api_min": "381.55",
-      "openmeteo_overhead_min": "107.83"
+      "latest_run_utc": "2026-12-27T00:00:00Z",
+      "upstream_full_min": "",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "dwd_aicon_det": {
       "latest_run_utc": "2026-12-27T00:00:00Z",
       "upstream_full_min": "187.5",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "221.23",
+      "openmeteo_overhead_min": "33.73"
     },
     "dwd_icon_det": {
       "latest_run_utc": "2026-12-27T00:00:00Z",
@@ -65,8 +65,8 @@
     "dwd_icon_ens": {
       "latest_run_utc": "2026-12-27T00:00:00Z",
       "upstream_full_min": "199.38",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "233.68",
+      "openmeteo_overhead_min": "34.3"
     }
   }
 }
