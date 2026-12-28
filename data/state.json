@@ -1,12 +1,12 @@
 {
-  "last_checked_utc": "2026-12-28T05:00:28Z",
-  "total_records": 576,
+  "last_checked_utc": "2026-12-28T05:30:26Z",
+  "total_records": 577,
   "latest_by_model": {
     "ecmwf_aifs_det": {
-      "latest_run_utc": "2026-12-27T18:00:00Z",
-      "upstream_full_min": "350.07",
-      "openmeteo_api_min": "355.47",
-      "openmeteo_overhead_min": "5.4"
+      "latest_run_utc": "2026-12-28T00:00:00Z",
+      "upstream_full_min": "",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "ecmwf_aifs_ens": {
       "latest_run_utc": "2026-12-27T18:00:00Z",
