@@ -1,6 +1,6 @@
 {
-  "last_checked_utc": "2026-12-30T19:30:44Z",
-  "total_records": 688,
+  "last_checked_utc": "2026-12-30T20:00:29Z",
+  "total_records": 690,
   "latest_by_model": {
     "ecmwf_aifs_det": {
       "latest_run_utc": "2026-12-30T12:00:00Z",
@@ -15,16 +15,16 @@
       "openmeteo_overhead_min": ""
     },
     "ecmwf_ifs_det": {
-      "latest_run_utc": "2026-12-30T06:00:00Z",
-      "upstream_full_min": "387.33",
-      "openmeteo_api_min": "443.13",
-      "openmeteo_overhead_min": "55.8"
+      "latest_run_utc": "2026-12-30T12:00:00Z",
+      "upstream_full_min": "454.55",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "ecmwf_ifs_ens": {
-      "latest_run_utc": "2026-12-30T06:00:00Z",
-      "upstream_full_min": "427.6",
-      "openmeteo_api_min": "538.23",
-      "openmeteo_overhead_min": "110.63"
+      "latest_run_utc": "2026-12-30T12:00:00Z",
+      "upstream_full_min": "464.67",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "noaa_aigefs_ens": {
       "latest_run_utc": "2026-12-30T12:00:00Z",
