@@ -1,6 +1,6 @@
 {
-  "last_checked_utc": "2027-01-01T21:30:21Z",
-  "total_records": 781,
+  "last_checked_utc": "2027-01-01T22:00:26Z",
+  "total_records": 784,
   "latest_by_model": {
     "ecmwf_aifs_det": {
       "latest_run_utc": "2027-01-01T12:00:00Z",
@@ -11,8 +11,8 @@
     "ecmwf_aifs_ens": {
       "latest_run_utc": "2027-01-01T12:00:00Z",
       "upstream_full_min": "410.32",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "598.43",
+      "openmeteo_overhead_min": "188.11"
     },
     "ecmwf_ifs_det": {
       "latest_run_utc": "2027-01-01T12:00:00Z",
@@ -27,16 +27,16 @@
       "openmeteo_overhead_min": ""
     },
     "noaa_aigefs_ens": {
-      "latest_run_utc": "2027-01-01T12:00:00Z",
-      "upstream_full_min": "254.0",
+      "latest_run_utc": "2027-01-01T18:00:00Z",
+      "upstream_full_min": "",
       "openmeteo_api_min": "",
       "openmeteo_overhead_min": ""
     },
     "noaa_aigfs_det": {
-      "latest_run_utc": "2027-01-01T12:00:00Z",
-      "upstream_full_min": "237.0",
-      "openmeteo_api_min": "251.8",
-      "openmeteo_overhead_min": "14.8"
+      "latest_run_utc": "2027-01-01T18:00:00Z",
+      "upstream_full_min": "238.0",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "noaa_gefs_ens": {
       "latest_run_utc": "2027-01-01T12:00:00Z",
@@ -45,16 +45,16 @@
       "openmeteo_overhead_min": "13.15"
     },
     "noaa_gfs_det": {
-      "latest_run_utc": "2027-01-01T12:00:00Z",
-      "upstream_full_min": "273.65",
-      "openmeteo_api_min": "344.52",
-      "openmeteo_overhead_min": "70.87"
+      "latest_run_utc": "2027-01-01T18:00:00Z",
+      "upstream_full_min": "",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "dwd_aicon_det": {
       "latest_run_utc": "2027-01-01T18:00:00Z",
       "upstream_full_min": "171.62",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "221.48",
+      "openmeteo_overhead_min": "49.86"
     },
     "dwd_icon_det": {
       "latest_run_utc": "2027-01-01T18:00:00Z",
