@@ -1,6 +1,6 @@
 {
-  "last_checked_utc": "2027-01-02T15:30:21Z",
-  "total_records": 814,
+  "last_checked_utc": "2027-01-02T16:00:25Z",
+  "total_records": 817,
   "latest_by_model": {
     "ecmwf_aifs_det": {
       "latest_run_utc": "2027-01-02T06:00:00Z",
@@ -27,16 +27,16 @@
       "openmeteo_overhead_min": "104.2"
     },
     "noaa_aigefs_ens": {
-      "latest_run_utc": "2027-01-02T06:00:00Z",
-      "upstream_full_min": "255.0",
-      "openmeteo_api_min": "502.4",
-      "openmeteo_overhead_min": "247.4"
+      "latest_run_utc": "2027-01-02T12:00:00Z",
+      "upstream_full_min": "",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "noaa_aigfs_det": {
-      "latest_run_utc": "2027-01-02T06:00:00Z",
-      "upstream_full_min": "236.0",
-      "openmeteo_api_min": "250.43",
-      "openmeteo_overhead_min": "14.43"
+      "latest_run_utc": "2027-01-02T12:00:00Z",
+      "upstream_full_min": "239.0",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "noaa_gefs_ens": {
       "latest_run_utc": "2027-01-02T06:00:00Z",
@@ -45,16 +45,16 @@
       "openmeteo_overhead_min": "13.18"
     },
     "noaa_gfs_det": {
-      "latest_run_utc": "2027-01-02T06:00:00Z",
-      "upstream_full_min": "272.18",
-      "openmeteo_api_min": "330.88",
-      "openmeteo_overhead_min": "58.7"
+      "latest_run_utc": "2027-01-02T12:00:00Z",
+      "upstream_full_min": "",
+      "openmeteo_api_min": "",
+      "openmeteo_overhead_min": ""
     },
     "dwd_aicon_det": {
       "latest_run_utc": "2027-01-02T12:00:00Z",
       "upstream_full_min": "179.82",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "211.8",
+      "openmeteo_overhead_min": "31.98"
     },
     "dwd_icon_det": {
       "latest_run_utc": "2027-01-02T12:00:00Z",
@@ -65,8 +65,8 @@
     "dwd_icon_ens": {
       "latest_run_utc": "2027-01-02T12:00:00Z",
       "upstream_full_min": "200.55",
-      "openmeteo_api_min": "",
-      "openmeteo_overhead_min": ""
+      "openmeteo_api_min": "234.0",
+      "openmeteo_overhead_min": "33.45"
     }
   }
 }
